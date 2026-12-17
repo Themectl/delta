@@ -1,6 +1,7 @@
 [tools]
 hk = { version = "2", workflow = "release.yml" }
 "npm:@fission-ai/openspec" = "latest"
+node = "latest"
 
 [settings.skills]
 auto_sync = true
@@ -27,6 +28,10 @@ run = [
   { task = "skills:mise" },
   { task = "skills:openspec" },
 ]
+
+[tasks.test]
+description = "Run the tests"
+run = "node --test"
 
 [tasks.setup]
 description = "Sync agent skills and install git hooks (skipped in CI)"

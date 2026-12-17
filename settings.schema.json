@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "file": {
+      "description": "The git config file the plugin writes, when it is not the default",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

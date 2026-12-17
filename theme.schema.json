@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "syntax_theme": {
+      "description": "Name of a delta syntax theme, as listed by `delta --list-syntax-themes`",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

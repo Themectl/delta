@@ -1,0 +1,41 @@
+[tools]
+hk = { version = "2", workflow = "release.yml" }
+"npm:@fission-ai/openspec" = "latest"
+
+[settings.skills]
+auto_sync = true
+dirs = [".agents/skills", ".claude/skills"]
+
+[tasks."skills:mise"]
+description = "Sync mise skills"
+hide = true
+run = [
+  "mise skills sync",
+]
+
+[tasks."skills:openspec"]
+description = "Sync openspec skills"
+hide = true
+run = [
+  "openspec init --scope project --tools claude,agents",
+]
+
+[tasks."skills:sync"]
+description = "Sync all skills"
+# Sequential: subtasks write to the same skill dirs
+run = [
+  { task = "skills:mise" },
+  { task = "skills:openspec" },
+]
+
+[tasks.setup]
+description = "Sync agent skills and install git hooks (skipped in CI)"
+shell = "bash -c"
+run = """
+[ -n "$CI" ] && exit 0
+mise run skills:sync
+hk install
+"""
+
+[hooks]
+postinstall = "mise run setup"

@@ -20,7 +20,7 @@
 ## 4. Verify in delta
 
 - [x] 4.1 With a git config that includes the file and selects the feature, verify `delta --show-config` shows the theme values and a piped diff uses the light colors for a light theme
-- [ ] 4.2 Install from the remote, apply one dark and one light theme, and verify the piped diff for both
+- [x] 4.2 Install from the remote, apply one dark and one light theme, and verify the piped diff for both
 - [ ] 4.3 Run the reset and verify delta still runs without an error
 - [ ] 4.4 Done by the user: add the include and `features = themectl decorations` to the git config, then check the diff in lazygit with a light and a dark theme
 
